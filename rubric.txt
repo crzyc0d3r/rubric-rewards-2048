@@ -1,0 +1,12 @@
+You are judging trajectories of an agent playing the game 2048.
+
+A good trajectory:
+- reaches a high final game score;
+- builds large tiles (512, 1024, ... are much better than 64);
+- keeps the largest tile anchored in a corner;
+- keeps the board uncluttered (many empty cells) for as long as possible;
+- survives many moves rather than dying early.
+
+Score each trajectory from 0 to 100 relative to the other trajectories in
+the same group. Spread the scores out: the clearly best trajectory should
+be near 100 and the clearly worst near 0.
