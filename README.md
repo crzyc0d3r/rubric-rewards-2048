@@ -1,4 +1,4 @@
-# rubric-rewards-2048
+# Learning to play 2048 with rubric rewards
 
 Natural-language reward functions for reinforcement learning, demonstrated
 end-to-end on 2048 with a GRPO-style update — no GPU, no hand-coded reward
@@ -46,21 +46,7 @@ This repo is a minimal, CPU-only reconstruction of that loop:
 
 ## Architecture / data flow
 
-```mermaid
-flowchart LR
-    R[rubric.txt<br/>plain-English reward] --> J{Judge}
-    subgraph iteration
-        P[SoftmaxPolicy] -->|G rollouts| T[trajectory group]
-        T --> J
-        J -->|scores 0-100| A["group-relative advantages<br/>(s - mean) / std"]
-        A --> U[policy-gradient update]
-        U --> P
-    end
-    ENV[env.py 2048 game] --> T
-    J -. "OPENAI_API_KEY set" .-> L[LLM judge]
-    J -. "no key" .-> H[heuristic stand-in]
-    U --> C[training_curve.png]
-```
+![Learning to play 2048 with rubric rewards · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
